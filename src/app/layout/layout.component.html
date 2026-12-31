@@ -1,0 +1,52 @@
+<div class="min-h-screen flex flex-col bg-dojo-bg text-slate-100">
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-dojo-panel/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a routerLink="/" class="flex items-center gap-3 group">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-dojo-crimson to-dojo-gold font-black text-black shadow">
+          TD
+        </span>
+        <div>
+          <div class="text-lg font-black tracking-wider text-dojo-gold group-hover:text-amber-300 transition">
+            TEKKEN DOJO 3D
+          </div>
+          <div class="text-[11px] uppercase tracking-widest text-slate-400">
+            Unity WebGL • Browser Edition
+          </div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-4 text-sm font-semibold">
+        <a
+          routerLink="/"
+          routerLinkActive="bg-dojo-gold text-black"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="px-4 py-2 rounded-lg text-slate-200 hover:bg-slate-800 transition"
+        >
+          Play Arena
+        </a>
+        <a
+          routerLink="/controls"
+          routerLinkActive="bg-dojo-gold text-black"
+          class="px-4 py-2 rounded-lg text-slate-200 hover:bg-slate-800 transition"
+        >
+          Controls
+        </a>
+        <a
+          routerLink="/about"
+          routerLinkActive="bg-dojo-gold text-black"
+          class="px-4 py-2 rounded-lg text-slate-200 hover:bg-slate-800 transition"
+        >
+          Fighters
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <router-outlet />
+  </main>
+
+  <footer class="border-t border-slate-800/70 py-4 text-center text-xs text-slate-500">
+    Built with Blender + Unity 6 WebGL + Angular 19 • Click inside the arena canvas to capture keyboard input
+  </footer>
+</div>

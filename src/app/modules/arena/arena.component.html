@@ -1,0 +1,131 @@
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <!-- Game Stage Frame -->
+  <div class="rounded-2xl overflow-hidden border border-slate-800 bg-black shadow-2xl shadow-black/60">
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-dojo-panel border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-bold tracking-wide text-sm text-slate-200">
+          ARENA LIVE — 1P vs AI • 2P Local • Arcade Ladder • Training Dojo
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          (click)="showControls = !showControls"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+        >
+          {{ showControls ? 'Hide Controls' : 'Show Controls' }}
+        </button>
+        <button
+          type="button"
+          (click)="onFullscreen()"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-dojo-gold hover:bg-amber-400 text-black transition"
+        >
+          Fullscreen
+        </button>
+      </div>
+    </div>
+
+    <div class="relative w-full aspect-video bg-slate-950" (click)="focusCanvas()">
+      <canvas
+        #unityCanvas
+        id="unity-canvas"
+        tabindex="1"
+        class="w-full h-full"
+      ></canvas>
+
+      <ng-container *ngIf="state$ | async as state">
+        <!-- Loading Overlay -->
+        <div
+          *ngIf="state.status === 'loading'"
+          class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/90 backdrop-blur-sm p-6 text-center"
+        >
+          <div class="text-2xl sm:text-3xl font-black tracking-widest text-dojo-gold mb-2">
+            LOADING TEKKEN DOJO 3D
+          </div>
+          <p class="text-xs uppercase tracking-widest text-slate-400 mb-6">
+            Initializing Unity WebGL Engine...
+          </p>
+          <div class="w-full max-w-md h-3 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+            <div
+              class="h-full bg-gradient-to-r from-dojo-crimson via-dojo-gold to-dojo-cyan transition-all duration-150"
+              [style.width.%]="state.progress * 100"
+            ></div>
+          </div>
+          <div class="mt-2 text-xs font-mono text-slate-300">
+            {{ (state.progress * 100) | number : '1.0-0' }}%
+          </div>
+        </div>
+
+        <!-- Missing WebGL Build Helper -->
+        <div
+          *ngIf="state.status === 'missing' || state.status === 'error'"
+          class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/95 p-6 text-center"
+        >
+          <div class="max-w-lg space-y-3">
+            <div class="text-xl font-black text-dojo-gold">
+              Unity WebGL Build Pending
+            </div>
+            <p class="text-sm text-slate-300">
+              Export your Unity WebGL build into
+              <code class="px-1.5 py-0.5 rounded bg-slate-800 text-dojo-cyan">src/assets/unity/</code>
+              (producing <code class="text-amber-300">Build/TekkenDojo3D.loader.js</code>) and reload this page to play!
+            </p>
+            <p *ngIf="state.errorMessage" class="text-xs font-mono text-rose-400">
+              {{ state.errorMessage }}
+            </p>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Controls & Roster Grid -->
+  <div *ngIf="showControls" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Controls Table -->
+    <div class="lg:col-span-2 rounded-2xl border border-slate-800 bg-dojo-panel p-5">
+      <h2 class="text-base font-black tracking-wider text-dojo-gold uppercase mb-4">
+        Arcade Controls
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead>
+            <tr class="border-b border-slate-800 text-xs uppercase text-slate-400">
+              <th class="py-2 pr-4">Action</th>
+              <th class="py-2 pr-4">Player 1</th>
+              <th class="py-2">Player 2 (2P Local)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70">
+            <tr *ngFor="let c of controls">
+              <td class="py-2.5 pr-4 font-medium text-slate-200">{{ c.action }}</td>
+              <td class="py-2.5 pr-4 font-mono text-xs text-dojo-gold">{{ c.p1 }}</td>
+              <td class="py-2.5 font-mono text-xs text-dojo-cyan">{{ c.p2 }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Roster Summary -->
+    <div class="rounded-2xl border border-slate-800 bg-dojo-panel p-5 space-y-3">
+      <h2 class="text-base font-black tracking-wider text-dojo-gold uppercase">
+        Playable Roster
+      </h2>
+      <div
+        *ngFor="let f of fighters"
+        class="rounded-xl border bg-slate-900/80 p-3.5 space-y-1"
+        [ngClass]="f.accentClass"
+      >
+        <div class="flex items-center justify-between">
+          <span class="font-black tracking-wider text-white">{{ f.name }}</span>
+          <span class="text-xs font-mono text-emerald-400">{{ f.hp }} HP</span>
+        </div>
+        <div class="text-xs text-slate-400">{{ f.title }} • {{ f.style }}</div>
+        <div class="text-xs text-amber-300 pt-1">
+          Super: <span class="font-bold">{{ f.specialMove }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

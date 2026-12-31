@@ -1,11 +1,74 @@
+:root {
+  --bg-obsidian: #070709;
+  --bg-surface: #101014;
+  --bg-elevated: #17171d;
+  --border-hairline: #23232c;
+  --ink-primary: #f4f1ea;
+  --ink-muted: #8a8a98;
+  --accent-vermilion: #e11d2a;
+  --accent-brass: #d4a441;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background-color: #090b12;
-  color: #f1f5f9;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: 'Oswald', Impact, sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Subtle diagonal carbon-mesh studio texture */
+.dojo-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Authentic Tekken / Bandai Namco chamfered corner cut */
+.cut-corner {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.cut-corner-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+
+/* Tactile mechanical keycap */
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.55rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #f4f1ea;
+  background: linear-gradient(180deg, #24242d 0%, #15151b 100%);
+  border: 1px solid #353542;
+  border-bottom: 3px solid #09090d;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.keycap-red {
+  background: linear-gradient(180deg, #e11d2a 0%, #99111b 100%);
+  border-color: #ff4754;
+  border-bottom-color: #5c080e;
+  color: #ffffff;
 }
 
 canvas#unity-canvas {

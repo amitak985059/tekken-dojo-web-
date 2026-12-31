@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, inject } from '@angular/core';
-import { ControlBinding, FighterProfile } from '../../models/game.model';
+import { RouterLink } from '@angular/router';
+import { FighterProfile } from '../../models/game.model';
 import { UnityWebglService } from '../../services/unity-webgl.service';
 
 @Component({
   selector: 'app-arena',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './arena.component.html'
 })
 export class ArenaComponent implements AfterViewInit, OnDestroy {
@@ -15,53 +16,62 @@ export class ArenaComponent implements AfterViewInit, OnDestroy {
   readonly unity = inject(UnityWebglService);
   readonly state$ = this.unity.state$;
 
-  showControls = true;
-
-  readonly controls: ControlBinding[] = [
-    { action: 'Move / Double-Tap Dash', p1: 'A / D', p2: '← / →' },
-    { action: 'Jump (+ Air J/K)', p1: 'W or Space', p2: '↑' },
-    { action: 'Crouch / Low Sweep', p1: 'S / S + K', p2: '↓ / ↓ + Num 2' },
-    { action: 'Light Punch / 3-Hit Combo', p1: 'J (J → J → K)', p2: 'Num 1' },
-    { action: 'Heavy Kick', p1: 'K', p2: 'Num 2' },
-    { action: 'Guard-Break Throw', p1: 'G or J + K', p2: 'Num 5' },
-    { action: 'Block (80% Reduction)', p1: 'L (hold)', p2: 'Num 3 (hold)' },
-    { action: 'Super Move (100% Meter)', p1: 'U or I', p2: 'Num 4' },
-    { action: 'Pause / Rematch / Dummy', p1: 'Esc / R / T', p2: 'Esc / R / T' }
+  readonly quickKeys = [
+    { keys: ['A', 'D'], label: 'Move / 2x Dash' },
+    { keys: ['W', 'SPACE'], label: 'Jump' },
+    { keys: ['S'], label: 'Crouch / Sweep' },
+    { keys: ['J'], label: 'Punch (J-J-K)' },
+    { keys: ['K'], label: 'Heavy Kick' },
+    { keys: ['L'], label: 'Block' },
+    { keys: ['G'], label: 'Throw' },
+    { keys: ['U'], label: 'Super', accent: true }
   ];
 
-  readonly fighters: FighterProfile[] = [
+  readonly fighters: (FighterProfile & { code: string; hpPct: number; spdPct: number; pwrPct: number })[] = [
     {
       id: 'kairo',
+      code: 'F-01',
       name: 'KAIRO',
-      title: 'Crimson Fist Martial Artist',
-      style: 'Balanced Striker',
+      title: 'Crimson Fist',
+      style: 'Karate Striker',
       hp: 100,
       speed: 'High',
       power: 'High',
+      hpPct: 80,
+      spdPct: 84,
+      pwrPct: 82,
       specialMove: 'Dragon Uppercut',
-      accentClass: 'border-dojo-crimson/70'
+      accentClass: 'bg-[#e11d2a]'
     },
     {
       id: 'vex',
+      code: 'F-02',
       name: 'VEX',
-      title: 'Neon Cyber-Ninja',
-      style: 'Agile Rushdown',
+      title: 'Phantom Blade',
+      style: 'Cyber-Ninja',
       hp: 100,
       speed: 'Very High',
-      power: 'Medium-High',
+      power: 'Sharp',
+      hpPct: 80,
+      spdPct: 96,
+      pwrPct: 76,
       specialMove: 'Cyber Katana Slash',
-      accentClass: 'border-dojo-cyan/70'
+      accentClass: 'bg-[#38bdf8]'
     },
     {
       id: 'titan',
+      code: 'F-03',
       name: 'TITAN',
-      title: 'Heavy Arena Brawler',
-      style: 'Powerhouse Grappler',
+      title: 'Iron Breaker',
+      style: 'Heavy Brawler',
       hp: 125,
-      speed: 'Medium',
+      speed: 'Steady',
       power: 'Extreme',
+      hpPct: 100,
+      spdPct: 62,
+      pwrPct: 98,
       specialMove: 'Titan Breaker',
-      accentClass: 'border-dojo-gold/70'
+      accentClass: 'bg-[#d4a441]'
     }
   ];
 
